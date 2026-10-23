@@ -1,23 +1,23 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\Pedro Rogel\\repos\\nutrieat-api\\nutrieat.API\\nutrieat.API.csproj": {}
+    "C:\\Users\\pedro.salgado\\personal-repos\\nutrieat-api\\nutrieat.API\\nutrieat.API.csproj": {}
   },
   "projects": {
-    "C:\\Users\\Pedro Rogel\\repos\\nutrieat-api\\nutrieat.API\\nutrieat.API.csproj": {
+    "C:\\Users\\pedro.salgado\\personal-repos\\nutrieat-api\\nutrieat.API\\nutrieat.API.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\Pedro Rogel\\repos\\nutrieat-api\\nutrieat.API\\nutrieat.API.csproj",
+        "projectUniqueName": "C:\\Users\\pedro.salgado\\personal-repos\\nutrieat-api\\nutrieat.API\\nutrieat.API.csproj",
         "projectName": "nutrieat.API",
-        "projectPath": "C:\\Users\\Pedro Rogel\\repos\\nutrieat-api\\nutrieat.API\\nutrieat.API.csproj",
-        "packagesPath": "C:\\Users\\Pedro Rogel\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\Pedro Rogel\\repos\\nutrieat-api\\nutrieat.API\\obj\\",
+        "projectPath": "C:\\Users\\pedro.salgado\\personal-repos\\nutrieat-api\\nutrieat.API\\nutrieat.API.csproj",
+        "packagesPath": "C:\\Users\\pedro.salgado\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\pedro.salgado\\personal-repos\\nutrieat-api\\nutrieat.API\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
         ],
         "configFilePaths": [
-          "C:\\Users\\Pedro Rogel\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\pedro.salgado\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
@@ -30,6 +30,7 @@
         },
         "frameworks": {
           "net10.0": {
+            "framework": "net10.0",
             "targetAlias": "net10.0",
             "projectReferences": {}
           }
@@ -44,15 +45,16 @@
           "auditLevel": "low",
           "auditMode": "all"
         },
-        "SdkAnalysisLevel": "10.0.100"
+        "SdkAnalysisLevel": "10.0.400"
       },
       "frameworks": {
         "net10.0": {
+          "framework": "net10.0",
           "targetAlias": "net10.0",
           "dependencies": {
             "Microsoft.AspNetCore.Authentication.JwtBearer": {
               "target": "Package",
-              "version": "[10.0.12, )"
+              "version": "[10.0.13, )"
             },
             "Microsoft.AspNetCore.Identity.EntityFrameworkCore": {
               "target": "Package",
@@ -74,13 +76,17 @@
               "target": "Package",
               "version": "[10.0.13, )"
             },
+            "Microsoft.NETCore.App": {
+              "target": "Package",
+              "version": "[2.2.8, )"
+            },
             "Npgsql.EntityFrameworkCore.PostgreSQL": {
               "target": "Package",
               "version": "[10.0.3, )"
             },
             "Swashbuckle.AspNetCore": {
               "target": "Package",
-              "version": "[10.3.0, )"
+              "version": "[10.3.1, )"
             }
           },
           "imports": [
@@ -102,7 +108,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.113/PortableRuntimeIdentifierGraph.json",
+          "runtimeIdentifierGraphPath": "C:\\Users\\pedro.salgado\\AppData\\Local\\Microsoft\\dotnet\\sdk\\10.0.402/PortableRuntimeIdentifierGraph.json",
           "packagesToPrune": {
             "Microsoft.AspNetCore": "(,10.0.32767]",
             "Microsoft.AspNetCore.Antiforgery": "(,10.0.32767]",

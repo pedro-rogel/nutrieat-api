@@ -12,7 +12,9 @@ builder.AddApiConfig()
 .AddSwaggerConfig()
 .AddDbContextConfig()
 .AddOpenAPIConfig()
-.AddIdentityConfig();
+.AddIdentityConfig()
+.AddHealthControllerConfig()
+.AddCorsConfig();
 
 var app = builder.Build();
 
@@ -20,6 +22,9 @@ var app = builder.Build();
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
+    app.UseSwagger();
+    app.UseSwaggerUI();
+    app.UseCors("Development");
 }
 
 app.MapGet("/", () =>

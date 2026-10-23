@@ -12,8 +12,8 @@ namespace nutrieat.API.src.models.Admin
         [Key]
         public int Id { get; set; }
 
-        // [Column("cantina_id")]
-        // public int CanteenId { get; set; }
+        [Column("cantina_id")]
+        public int? CanteenId { get; set; }
 
         [Required(ErrorMessage = "The field {0} cant be empty")]
         [Column("nome")]
@@ -35,7 +35,7 @@ namespace nutrieat.API.src.models.Admin
         [Column("celular")]
         public string AdminPhoneNumber { get; set; } = string.Empty;
 
-        // [ForeignKey(nameof(CanteenId))]
-        // public virtual CanteenModel CanteenModel { get; set; } = new();
+        [ForeignKey(nameof(CanteenId))]
+        public virtual CanteenModel CanteenModel { get; set; } = new();
     }
 }

@@ -5,6 +5,7 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi;
+using nutrieat.API.Controllers;
 using nutrieat.API.src.models;
 using nutrieat.API.src.models.Sales;
 using AppDbContext = nutrieat.API.src.ApiDbContext.ApiDbContext;
@@ -101,6 +102,34 @@ namespace nutrieat.API.src.Config
             return builder;
 
 
+        }
+    }
+
+    public static class CorsConfig
+    {
+        public static  WebApplicationBuilder AddCorsConfig(this WebApplicationBuilder builder)
+        {
+            builder.Services.AddCors(options =>
+            {
+            options.AddPolicy("Development",    builder => 
+                                                builder.AllowAnyOrigin()
+                                                .AllowAnyMethod()
+                                                .AllowAnyHeader());
+
+            options.AddPolicy("Production", builder => builder.WithOrigins("https://localhost:9090").WithMethods("POST").AllowAnyHeader());
+            });
+
+            return builder;
+
+        }
+    }
+
+    public static class HealthControllerConfig
+    {
+        public static WebApplicationBuilder AddHealthControllerConfig(this WebApplicationBuilder builder)
+        {
+            builder.Services.AddScoped<HealthController>();
+            return builder;
         }
     }
 

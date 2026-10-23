@@ -4,6 +4,7 @@ using nutrieat.API.src.models.Admin;
 using nutrieat.API.src.models.Client;
 using nutrieat.API.src.models.Product;
 using nutrieat.API.src.models.Sales;
+using nutrieat.API.src.models.Canteen;
 
 namespace nutrieat.API.src.ApiDbContext
 {
@@ -13,6 +14,7 @@ namespace nutrieat.API.src.ApiDbContext
         public DbSet<ClientModel> ClientModel { get; set; }
         public DbSet<AdminModel> AdminModel { get; set; }
         public DbSet<SalesModel> SalesModel { get; set; }
+        public DbSet<CanteenModel> CantennModel { get; set; }
 
         protected override void OnModelCreating(ModelBuilder builder)
         {
