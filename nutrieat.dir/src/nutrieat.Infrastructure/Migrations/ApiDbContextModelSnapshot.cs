@@ -219,50 +219,6 @@ namespace nutrieat.API.Migrations
                     b.ToTable("AspNetUserTokens", (string)null);
                 });
 
-            modelBuilder.Entity("nutrieat.API.src.models.Admin.AdminModel", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("integer");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
-
-                    b.Property<string>("AdminDocument")
-                        .IsRequired()
-                        .HasColumnType("text")
-                        .HasColumnName("cpf");
-
-                    b.Property<string>("AdminEmail")
-                        .IsRequired()
-                        .HasColumnType("text")
-                        .HasColumnName("email");
-
-                    b.Property<string>("AdminName")
-                        .IsRequired()
-                        .HasColumnType("text")
-                        .HasColumnName("nome");
-
-                    b.Property<string>("AdminPassword")
-                        .IsRequired()
-                        .HasColumnType("text")
-                        .HasColumnName("senha");
-
-                    b.Property<string>("AdminPhoneNumber")
-                        .IsRequired()
-                        .HasColumnType("text")
-                        .HasColumnName("celular");
-
-                    b.Property<int?>("CanteenId")
-                        .HasColumnType("integer")
-                        .HasColumnName("cantina_id");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("CanteenId");
-
-                    b.ToTable("admin");
-                });
-
             modelBuilder.Entity("nutrieat.API.src.models.Canteen.CanteenModel", b =>
                 {
                     b.Property<int>("Id")
@@ -393,6 +349,50 @@ namespace nutrieat.API.Migrations
                     b.ToTable("SalesModel");
                 });
 
+            modelBuilder.Entity("nutrieat.dir.src.nutrieat.Domain.Admin.AdminModel", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("AdminDocument")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("cpf");
+
+                    b.Property<string>("AdminEmail")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("email");
+
+                    b.Property<string>("AdminName")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("nome");
+
+                    b.Property<string>("AdminPassword")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("senha");
+
+                    b.Property<string>("AdminPhoneNumber")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("celular");
+
+                    b.Property<int?>("CanteenId")
+                        .HasColumnType("integer")
+                        .HasColumnName("cantina_id");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CanteenId");
+
+                    b.ToTable("admin");
+                });
+
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>
                 {
                     b.HasOne("Microsoft.AspNetCore.Identity.IdentityRole", null)
@@ -444,15 +444,6 @@ namespace nutrieat.API.Migrations
                         .IsRequired();
                 });
 
-            modelBuilder.Entity("nutrieat.API.src.models.Admin.AdminModel", b =>
-                {
-                    b.HasOne("nutrieat.API.src.models.Canteen.CanteenModel", "CanteenModel")
-                        .WithMany("Admins")
-                        .HasForeignKey("CanteenId");
-
-                    b.Navigation("CanteenModel");
-                });
-
             modelBuilder.Entity("nutrieat.API.src.models.Sales.SalesModel", b =>
                 {
                     b.HasOne("nutrieat.API.src.models.Client.ClientModel", "Client")
@@ -462,6 +453,15 @@ namespace nutrieat.API.Migrations
                         .IsRequired();
 
                     b.Navigation("Client");
+                });
+
+            modelBuilder.Entity("nutrieat.dir.src.nutrieat.Domain.Admin.AdminModel", b =>
+                {
+                    b.HasOne("nutrieat.API.src.models.Canteen.CanteenModel", "CanteenModel")
+                        .WithMany("Admins")
+                        .HasForeignKey("CanteenId");
+
+                    b.Navigation("CanteenModel");
                 });
 
             modelBuilder.Entity("nutrieat.API.src.models.Canteen.CanteenModel", b =>

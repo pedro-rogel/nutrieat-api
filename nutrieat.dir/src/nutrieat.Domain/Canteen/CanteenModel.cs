@@ -1,6 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
-using nutrieat.API.src.models.Admin;
+using nutrieat.dir.src.nutrieat.Domain.Admin;
 
 namespace nutrieat.API.src.models.Canteen
 {

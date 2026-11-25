@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Identity;
 using nutrieat.API.src.Config;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -14,9 +15,24 @@ builder.AddApiConfig()
 .AddOpenAPIConfig()
 .AddIdentityConfig()
 .AddHealthControllerConfig()
-.AddCorsConfig();
+.AddCorsConfig()
+.AddExceptionHandlerConfig();
 
 var app = builder.Build();
+
+using (var scope = app.Services.CreateScope())
+{
+    var roles = scope.ServiceProvider.GetRequiredService<RoleManager<IdentityRole>>();
+    if (!await roles.RoleExistsAsync("Admin"))
+    {
+        var result = await roles.CreateAsync(new IdentityRole("Admin"));
+
+        if (!result.Succeeded)
+        {
+            throw new InvalidOperationException(string.Join("; ", result.Errors.Select(e => e.Description)));
+        }
+    }
+}
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
@@ -36,6 +52,9 @@ app.MapGet("/", () =>
 });
 
 app.UseHttpsRedirection();
+
+
+app.UseAuthentication();
 
 app.UseAuthorization();
 

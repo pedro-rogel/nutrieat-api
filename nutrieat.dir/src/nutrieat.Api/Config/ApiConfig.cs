@@ -8,6 +8,7 @@ using Microsoft.OpenApi;
 using nutrieat.API.Controllers;
 using nutrieat.API.src.models;
 using nutrieat.API.src.models.Sales;
+using nutrieat.dir.src.nutrieat.Api.Exceptions;
 using AppDbContext = nutrieat.API.src.ApiDbContext.ApiDbContext;
 
 namespace nutrieat.API.src.Config
@@ -129,6 +130,16 @@ namespace nutrieat.API.src.Config
         public static WebApplicationBuilder AddHealthControllerConfig(this WebApplicationBuilder builder)
         {
             builder.Services.AddScoped<HealthController>();
+            return builder;
+        }
+    }
+
+    public static class ExcepetionsConfig
+    {
+        public static WebApplicationBuilder AddExceptionHandlerConfig(this WebApplicationBuilder builder)
+        {
+            builder.Services.AddProblemDetails();
+            builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
             return builder;
         }
     }

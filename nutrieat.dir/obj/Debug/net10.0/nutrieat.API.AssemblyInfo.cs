@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("nutrieat.API")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+c8b8bf5ae5fb490f582a513e3d4463ede70db551")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+56e30c13c3dba7ec2a7a84b4c1c569de554cce90")]
 [assembly: System.Reflection.AssemblyProductAttribute("nutrieat.API")]
 [assembly: System.Reflection.AssemblyTitleAttribute("nutrieat.API")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

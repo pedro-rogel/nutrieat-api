@@ -4,7 +4,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 using Microsoft.EntityFrameworkCore.Metadata.Internal;
 using nutrieat.API.src.models.Canteen;
 
-namespace nutrieat.API.src.models.Admin
+namespace nutrieat.dir.src.nutrieat.Domain.Admin
 {
     [Table("admin")]
     public class AdminModel
@@ -36,6 +36,6 @@ namespace nutrieat.API.src.models.Admin
         public string AdminPhoneNumber { get; set; } = string.Empty;
 
         [ForeignKey(nameof(CanteenId))]
-        public virtual CanteenModel CanteenModel { get; set; } = new();
+        public virtual CanteenModel CanteenModel { get; set; } = null;
     }
 }

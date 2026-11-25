@@ -1,0 +1,6 @@
+@nutrieat.dir_HostAddress = http://localhost:5220
+
+GET {{nutrieat.dir_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

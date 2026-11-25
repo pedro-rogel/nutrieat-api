@@ -3989,9 +3989,9 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\Pedro Rogel\\repos\\nutrieat-api\\nutrieat.dir\\nutrieat.API.csproj",
-      "projectName": "nutrieat.API",
-      "projectPath": "C:\\Users\\Pedro Rogel\\repos\\nutrieat-api\\nutrieat.dir\\nutrieat.API.csproj",
+      "projectUniqueName": "C:\\Users\\Pedro Rogel\\repos\\nutrieat-api\\nutrieat.dir\\nutrieat.dir.csproj",
+      "projectName": "nutrieat.dir",
+      "projectPath": "C:\\Users\\Pedro Rogel\\repos\\nutrieat-api\\nutrieat.dir\\nutrieat.dir.csproj",
       "packagesPath": "C:\\Users\\Pedro Rogel\\.nuget\\packages\\",
       "outputPath": "C:\\Users\\Pedro Rogel\\repos\\nutrieat-api\\nutrieat.dir\\obj\\",
       "projectStyle": "PackageReference",

@@ -1,10 +1,11 @@
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
-using nutrieat.API.src.models.Admin;
+using nutrieat.dir.src.nutrieat.Domain.Admin;
 using nutrieat.API.src.models.Client;
 using nutrieat.API.src.models.Product;
 using nutrieat.API.src.models.Sales;
 using nutrieat.API.src.models.Canteen;
+
 
 namespace nutrieat.API.src.ApiDbContext
 {
