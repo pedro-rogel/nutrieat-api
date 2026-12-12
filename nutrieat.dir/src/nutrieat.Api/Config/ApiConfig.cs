@@ -7,11 +7,16 @@ using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi;
 using nutrieat.API.Controllers;
 using nutrieat.API.src.models;
-using nutrieat.API.src.models.Sales;
 using nutrieat.dir.src.nutrieat.Api.Exceptions;
-using AppDbContext = nutrieat.API.src.ApiDbContext.ApiDbContext;
+using nutrieat.dir.src.nutrieat.Application.Auth.Interface;
+using nutrieat.dir.src.nutrieat.Application.Auth.Service;
+using nutrieat.dir.src.nutrieat.Domain.Models.Sales;
+using nutrieat.dir.src.nutrieat.Infrastructure.Repository;
+using nutrieat.dir.src.nutrieat.Infrastructure.Repositorys.Auth;
+using nutrieat.dir.src.nutrieat.Infrastructure.Shared;
+using AppDbContext = nutrieat.dir.src.nutrieat.Infrastructure.Persistence.ApiDbContext;
 
-namespace nutrieat.API.src.Config
+namespace nutrieat.dir.src.nutrieat.Api.Config
 {
     public static class ApiConfig
     {
@@ -53,11 +58,11 @@ namespace nutrieat.API.src.Config
             string? stringConnection = builder.Configuration.GetConnectionString("DefaultConnection");
             builder.Services.AddDbContext<AppDbContext>(options => options.UseNpgsql(stringConnection, npgsqlOptions =>
             {
-                npgsqlOptions.ConfigureDataSource(dataSourceBuilder =>
-                {
-                    dataSourceBuilder.MapEnum<StatusPaidEnum>("paidstatus");
-                    dataSourceBuilder.MapEnum<PaymentMethodEnum>("payment-method");
-                });
+
+
+                npgsqlOptions.MapEnum<StatusPaidEnum>("paidstatus");
+                npgsqlOptions.MapEnum<PaymentMethodEnum>("payment-method");
+                ;
             }));
             return builder;
         }
@@ -108,16 +113,16 @@ namespace nutrieat.API.src.Config
 
     public static class CorsConfig
     {
-        public static  WebApplicationBuilder AddCorsConfig(this WebApplicationBuilder builder)
+        public static WebApplicationBuilder AddCorsConfig(this WebApplicationBuilder builder)
         {
             builder.Services.AddCors(options =>
             {
-            options.AddPolicy("Development",    builder => 
-                                                builder.AllowAnyOrigin()
-                                                .AllowAnyMethod()
-                                                .AllowAnyHeader());
+                options.AddPolicy("Development", builder =>
+                                                    builder.AllowAnyOrigin()
+                                                    .AllowAnyMethod()
+                                                    .AllowAnyHeader());
 
-            options.AddPolicy("Production", builder => builder.WithOrigins("https://localhost:9090").WithMethods("POST").AllowAnyHeader());
+                options.AddPolicy("Production", builder => builder.WithOrigins("https://localhost:9090").WithMethods("POST").AllowAnyHeader());
             });
 
             return builder;
@@ -143,6 +148,26 @@ namespace nutrieat.API.src.Config
             return builder;
         }
     }
+    public static class GenerateTokenConfig
+    {
+        public static WebApplicationBuilder AddGenerateTokenService(this WebApplicationBuilder builder)
+        {
+            builder.Services.AddScoped<GenerateToken>();
+            return builder;
+        }
+    }
+    public static class AuthServiceDependence
+    {
+        public static WebApplicationBuilder AddAuthDependence(this WebApplicationBuilder builder)
+        {
+            builder.Services.AddScoped<AuthService>();
+            builder.Services.AddScoped<IAuthRegister, AuthRegisterRepository>();
+            builder.Services.AddScoped<IAuthLogin, AuthLoginRepository>();
+            return builder;
+        }
+    }
+
+
 
 
 

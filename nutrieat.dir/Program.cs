@@ -5,10 +5,6 @@ var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 
-builder.Services.AddControllers();
-// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
-builder.Services.AddOpenApi();
-
 builder.AddApiConfig()
 .AddSwaggerConfig()
 .AddDbContextConfig()
@@ -16,7 +12,9 @@ builder.AddApiConfig()
 .AddIdentityConfig()
 .AddHealthControllerConfig()
 .AddCorsConfig()
-.AddExceptionHandlerConfig();
+.AddExceptionHandlerConfig()
+.AddGenerateTokenService()
+.AddAuthDependence();
 
 var app = builder.Build();
 
@@ -43,13 +41,7 @@ if (app.Environment.IsDevelopment())
     app.UseCors("Development");
 }
 
-app.MapGet("/", () =>
-{
-    return new Dictionary<string, string>
-    {
-        {"message", "Acces /swagger to more informations"}
-    };
-});
+app.MapGet("/", () => Results.Redirect("/swagger"));
 
 app.UseHttpsRedirection();
 
