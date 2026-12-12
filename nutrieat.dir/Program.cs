@@ -1,5 +1,5 @@
 using Microsoft.AspNetCore.Identity;
-using nutrieat.API.src.Config;
+using nutrieat.dir.src.nutrieat.Api.Config;
 
 var builder = WebApplication.CreateBuilder(args);
 
