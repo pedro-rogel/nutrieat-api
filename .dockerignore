@@ -1,0 +1,13 @@
+**/bin/
+**/obj/
+.git/
+.vs/
+.vscode/
+**/appsettings*.json
+**/Properties/launchSettings.json
+**/.env
+**/.env.*
+**/*.pfx
+**/*.p12
+**/*.user
+**/*.suo

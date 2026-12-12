@@ -1,0 +1,11 @@
+services:
+  api:
+    image: nutrieat-api:local
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "127.0.0.1:5220:8080"
+    env_file:
+      - path: .env.docker
+        format: raw
