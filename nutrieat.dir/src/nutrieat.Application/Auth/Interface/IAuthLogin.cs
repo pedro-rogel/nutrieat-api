@@ -10,9 +10,10 @@ namespace nutrieat.dir.src.nutrieat.Application.Auth.Interface
     {
         Task<string> Login(AuthLoginDto login, CancellationToken ct);
 
-        Task <bool> EmailExist(string email, CancellationToken ct);
+        Task <bool> EmailNotExist(string email, CancellationToken ct);
 
-        Task <bool> MatchPassword(string password, CancellationToken ct);
+    
+
 
     }
 }

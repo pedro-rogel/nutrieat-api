@@ -50,7 +50,7 @@ namespace nutrieat.dir.src.nutrieat.Infrastructure.Persistence.Configurations.Sa
 
            builder.HasOne(s => s.Client)
            .WithMany()
-           .HasForeignKey(s => s.Client)
+           .HasForeignKey(s => s.ClientId)
            .OnDelete(DeleteBehavior.Cascade);
 
 

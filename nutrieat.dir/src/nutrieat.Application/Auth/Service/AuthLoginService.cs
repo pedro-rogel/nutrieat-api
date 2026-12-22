@@ -13,13 +13,13 @@ namespace nutrieat.dir.src.nutrieat.Application.Auth.Service
         private readonly IAuthLogin _repositoryLogin = repositoryLogin;
         public async Task<string> Login(AuthLoginDto login, CancellationToken ct)
         {
-            if (login.Email is null) throw new EmailIsNullException(nameof(login.Email));
-            if (login.Password is null) throw new PasswordIsNullException(nameof(login.Password));
+            if (string.IsNullOrWhiteSpace(login.Email)) throw new EmailIsNullException(nameof(login.Email));
+            if (string.IsNullOrWhiteSpace(login.Password)) throw new PasswordIsNullException(nameof(login.Password));
             var email = login.Email.Trim();
-            if (!await _repositoryLogin.EmailExist(email, ct)) throw new EmailNotExistException(email);
-            if (!await _repositoryLogin.MatchPassword(login.Password, ct)) throw new IncorrectPasswordException();
+            if (!await _repositoryLogin.EmailNotExist(email, ct)) throw new EmailNotExistException(email);
 
-            var token = await _repositoryLogin.Login(login, ct);
+
+            var token = await _repositoryLogin.Login(login with {Email = email}, ct);
 
             return token;
 

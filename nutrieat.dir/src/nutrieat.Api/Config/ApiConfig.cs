@@ -11,7 +11,6 @@ using nutrieat.dir.src.nutrieat.Api.Exceptions;
 using nutrieat.dir.src.nutrieat.Application.Auth.Interface;
 using nutrieat.dir.src.nutrieat.Application.Auth.Service;
 using nutrieat.dir.src.nutrieat.Domain.Models.Sales;
-using nutrieat.dir.src.nutrieat.Infrastructure.Repository;
 using nutrieat.dir.src.nutrieat.Infrastructure.Repositorys.Auth;
 using nutrieat.dir.src.nutrieat.Infrastructure.Shared;
 using AppDbContext = nutrieat.dir.src.nutrieat.Infrastructure.Persistence.ApiDbContext;
@@ -82,7 +81,7 @@ namespace nutrieat.dir.src.nutrieat.Api.Config
     {
         public static WebApplicationBuilder AddIdentityConfig(this WebApplicationBuilder builder)
         {
-            builder.Services.AddIdentity<IdentityUser, IdentityRole>().AddRoles<IdentityRole>().AddEntityFrameworkStores<AppDbContext>();
+            builder.Services.AddIdentity<IdentityUser, IdentityRole>(op => { op.User.RequireUniqueEmail = true; }).AddEntityFrameworkStores<AppDbContext>();
             var jwtSettingsSection = builder.Configuration.GetSection(nameof(JwtSettings));
             builder.Services.Configure<JwtSettings>(jwtSettingsSection);
             var jwtSettings = jwtSettingsSection.Get<JwtSettings>();
@@ -160,9 +159,11 @@ namespace nutrieat.dir.src.nutrieat.Api.Config
     {
         public static WebApplicationBuilder AddAuthDependence(this WebApplicationBuilder builder)
         {
-            builder.Services.AddScoped<AuthService>();
+            builder.Services.AddScoped<AuthRegisterService>();
+            builder.Services.AddScoped<AuthLoginService>();
             builder.Services.AddScoped<IAuthRegister, AuthRegisterRepository>();
             builder.Services.AddScoped<IAuthLogin, AuthLoginRepository>();
+
             return builder;
         }
     }
