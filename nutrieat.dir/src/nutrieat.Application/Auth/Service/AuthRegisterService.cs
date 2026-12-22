@@ -9,7 +9,7 @@ using nutrieat.dir.src.nutrieat.Application.Auth.Interface;
 
 namespace nutrieat.dir.src.nutrieat.Application.Auth.Service
 {
-    public class AuthService(IAuthRegister repositoryRegister)
+    public class AuthRegisterService(IAuthRegister repositoryRegister)
     {
 
         private readonly IAuthRegister _repositoryRegister = repositoryRegister;
@@ -19,7 +19,7 @@ namespace nutrieat.dir.src.nutrieat.Application.Auth.Service
         public async Task<string> Register(AuthRegisterDto register, CancellationToken ct)
         {
 
-            var fieldsNull = register.GetType().GetProperties(System.Reflection.BindingFlags.Public).Where(field =>
+            var fieldsNull = register.GetType().GetProperties(System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Instance).Where(field =>
             {
                 var value = field.GetValue(register);
                 return value is null || (value is string text && string.IsNullOrWhiteSpace(text));
