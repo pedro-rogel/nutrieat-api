@@ -4,7 +4,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
-using nutrieat.API.src.ApiDbContext;
+using nutrieat.dir.src.nutrieat.Infrastructure.Persistence;
 
 #nullable disable
 
