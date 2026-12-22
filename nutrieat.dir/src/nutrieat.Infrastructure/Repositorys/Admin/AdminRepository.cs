@@ -1,14 +1,10 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
-using nutrieat.API.src.ApiDbContext;
 using nutrieat.dir.src.nutrieat.Application.Admin.Interface;
-using nutrieat.dir.src.nutrieat.Domain.Admin;
+using nutrieat.dir.src.nutrieat.Domain.Models.Admin;
+using nutrieat.dir.src.nutrieat.Infrastructure.Persistence;
 
-namespace nutrieat.dir.src.nutrieat.Infrastructure.Admin.Repository
+namespace nutrieat.dir.src.nutrieat.Infrastructure.Repositorys.Admin
 {
     public sealed class AdminRepository(ApiDbContext db, IPasswordHasher<AdminModel> passwordHasher) : IAdminRepository
     {
@@ -33,5 +29,7 @@ namespace nutrieat.dir.src.nutrieat.Infrastructure.Admin.Repository
             _db.AdminModel.Add(admin);
             await _db.SaveChangesAsync(ct);
         }
+
+    
     }
 }
