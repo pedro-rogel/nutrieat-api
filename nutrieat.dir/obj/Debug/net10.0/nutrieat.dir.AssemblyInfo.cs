@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("nutrieat.dir")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+b4bf70d639e130b428434973e7da69735ab6b235")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+06e57929ff521429e8aff9fadeb2d889e876b59a")]
 [assembly: System.Reflection.AssemblyProductAttribute("nutrieat.dir")]
 [assembly: System.Reflection.AssemblyTitleAttribute("nutrieat.dir")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
